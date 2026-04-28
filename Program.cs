@@ -21,7 +21,24 @@ builder.Services.AddCors(options => {
 var app = builder.Build();
 app.UseCors("CorsPolicy");
 
-
+// -------------------------------
+// Mock in-memory DB
+// -------------------------------
+var users = new List<User>
+{
+    new(1, "John", "Doe"),
+    new(2, "Jake", "Smith"),
+    new(3, "Jane", "Doe"),
+    new(4, "Blake", "Anderson"),
+    new(5, "Bob", "Reyes")
+};
 
 // REST APIs
 app.Run();
+
+// For simplicity
+public record User(
+    int Id,
+    string FirstName,
+    string LastName
+);
