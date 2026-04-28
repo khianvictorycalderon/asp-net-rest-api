@@ -34,6 +34,67 @@ var users = new List<User>
 };
 
 // REST APIs
+
+// Get all users
+app.MapGet("/api/user", () =>
+{
+   return Results.Ok(users);
+});
+
+// Get user by id
+app.MapGet("/api/user/{id}", (int id) =>
+{
+   var user = users.FirstOrDefault(u => u.Id == id);
+
+   return user is null
+        ? Results.NotFound()
+        : Results.Ok(user);
+});
+
+// Create user
+app.MapPost("/api/user", (User newUser) =>
+{
+   var user = new User(
+    users.Count == 0 ? 1 : users.Max(u => u.Id) + 1,
+    newUser.FirstName,
+    newUser.LastName
+   );
+
+   users.Add(user);
+   return Results.Created($"/api/user/{user.Id}", user);
+});
+
+// Update
+app.MapPatch("/api/user/{id}", (int id, User updatedUser) =>
+{
+   var index = users.FindIndex(u => u.Id == id) ;
+
+   if (index <= -1)
+        return Results.NotFound();
+
+    var existing = users[index];
+    var updated = existing with
+    {
+        FirstName = updatedUser.FirstName,
+        LastName = updatedUser.LastName
+    };
+
+    users[index] = updated;
+    return Results.Ok(updated);
+});
+
+// Delete user
+app.MapDelete("/api/user{id}", (int id) =>
+{
+    var user = users.FirstOrDefault(u => u.Id == id);
+    if (user is null)
+        return Results.NotFound();
+
+    users.Remove(user);
+
+    return Results.NoContent();
+});
+
 app.Run();
 
 // For simplicity
