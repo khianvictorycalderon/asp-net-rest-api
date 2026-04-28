@@ -1,6 +1,13 @@
 # ASP Net REST API
 Different request methods for user.
 
+## API Endpoints:
+- **GET** - `/api/user` - Returns all mock users.
+- **POST** - `/api/user` - Mock user creation.
+- **GET** - `/api/user/<id>` - Returns a specific user based on ID. (Starting from `1` as the first user).
+- **PATCH** - `/api/user/<id>` - Mock user data update.
+- **DELETE** - `/api/user/<id>` - Mock user deletion.
+
 ## Preview
 ![Apixer Preview](preview.png)
 
